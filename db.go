@@ -12,11 +12,8 @@ import (
 var DB *sql.DB
 
 func initDB() {
-	// Retrieve connection info from environment variables
 	connStr := os.Getenv("DATABASE_URL")
 	if connStr == "" {
-		// Default local database connection string for testing
-		// Make sure it matches the Docker command below!
 		connStr = "postgres://postgres:mypassword123@localhost:5432/postgres?sslmode=disable"
 	}
 
